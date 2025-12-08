@@ -9,11 +9,9 @@ Names
 -   Pranav Goyal
     -   Instruction design, Hardware (ALU), Assembler, Manual/Demo
 -   Rais Hills-Mahmood
-    -   Hardware (PC, instruction memory, splitters - decoding the bits, register file, data memory)
+    -   Hardware (PC, instruction memory, splitters - decoding the bits, register file, data memory, write-back)
 
 8-Bit CPU
-
-[https://gemini.google.com/share/f97672952ba2](https://gemini.google.com/share/f97672952ba2)
 
 Bit 7 for arithmetic vs memory operation
 
