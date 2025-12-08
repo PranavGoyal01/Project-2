@@ -15,18 +15,18 @@ Names
 
 Bit 7 for arithmetic vs memory operation
 
-If bit 7 is 0 (memory)
+If bit 7 is 1 (memory)
 
--   Bit 6 for operation type (0=store/1=load)
+-   Bit 6 for operation type (0=load/1=store)
 -   Bit 5-4 for data registry
     -   If Loading: Put the retrieved memory data INTO this register
     -   If Storing: Take the data FROM this register
 -   Bit 3-2 for address registry (base address)
 -   Bit 1-0 for offset (add to base address)
 
-If bit 7 is 1 (arithmetic)
+If bit 7 is 0 (arithmetic)
 
--   Bit 6 for operation type (0=add/1=subtract)
+-   Bit 6 for operation type (0=subtract/1=add)
 -   Bits 5-4 for destination registry
 -   Bits 3-2 for source A registry
 -   Bits 1-0 for source B registry
