@@ -3,6 +3,7 @@
 
 import sys
 
+
 def assemble(input_file, output_file=None):
     with open(input_file, 'r') as f:
         lines = f.readlines()
