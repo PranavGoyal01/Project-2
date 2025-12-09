@@ -21,7 +21,7 @@ CPU Name: The Mona Lisa
 
     -4 registers (R0, R1, R2, R3)
 
-    -Programmed to ADD, SUB, LDR, and STR
+    -Programmed to ADD, MUL, LDR, and STR
 
     -Memory addressing will be 'base + 2-bit immediate offset'
 
@@ -40,7 +40,10 @@ Instruction Overview:
 
         If bit 7 is 1 (arithmetic):
 
-        -   Bit 6 for operation type (0=subtract/1=add)
+        -   Bit 6 for operation type (0=multiply/1=add)
         -   Bits 5-4 for destination registry
         -   Bits 3-2 for source A registry
         -   Bits 1-0 for source B registry
+
+(not 7) and 6
+7 or (not 6)

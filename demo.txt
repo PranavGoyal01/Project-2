@@ -1,4 +1,4 @@
-LOAD R0, 0(R0)   # Load value from memory address 0 (assume it has data) into R0
-LOAD R1, 1(R0)   # Load value from address 1 into R1
-ADD R2, R0, R1   # R2 = R0 + R1
-STORE R2, 2(R0)  # Store result into address 2
+LOAD R1, 1(R0)    # R1 = mem[0+1] = 5  (R0 still = 0)
+LOAD R0, 0(R0)    # R0 = mem[0+0] = 2
+ADD R2, R0, R1    # R2 = 2 + 5 = 7
+STORE R2, 2(R3)   # Use R3 (=0) as base, mem[2] = 7
