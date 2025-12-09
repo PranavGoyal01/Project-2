@@ -17,7 +17,7 @@ def assemble(input_file, output_file=None):
         return f"{num:02b}"
 
     def imm_to_bin(imm_str):
-        clean = imm_str.split('(')[0].strip()
+        clean = imm_str.strip().replace(')', '')
         num = int(clean)
         return f"{num:02b}"
 
@@ -42,12 +42,14 @@ def assemble(input_file, output_file=None):
 
         elif cmd in ["LOAD", "STORE"]:
             # Bit 7 = 0 → Memory
+            # Syntax: LOAD Rd, (Rbase, offset)
             bit7 = "0"
             op = "0" if cmd == "LOAD" else "1"
             data_reg = reg_to_bin(parts[1])
-            offset_part = parts[2]
-            offset_val = offset_part.split('(')[0]
-            base_reg = offset_part.split('(')[1].replace(')', '')
+            # Parse (Rn, X) format
+            addr_part = parts[2].replace('(', '')  # Remove leading (
+            base_reg = addr_part.replace(',', '')  # Rn
+            offset_val = parts[3]                   # X)
             base_reg_bits = reg_to_bin(base_reg)
             offset_bits = imm_to_bin(offset_val)
             machine_code = bit7 + op + data_reg + base_reg_bits + offset_bits
