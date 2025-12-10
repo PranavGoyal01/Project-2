@@ -1,6 +1,3 @@
-# assembler.py
-# Assembles instructions for The Mona Lisa CPU (bit7 = arithmetic)
-
 import sys
 
 
@@ -73,9 +70,6 @@ def assemble(input_file, output_file=None):
         for line in output_lines:
             print(line)
 
-# Run from terminal:
-# python assembler.py demo.txt output.img
-# Or: python assembler.py demo.txt (prints to stdout)
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         print("Usage: python assembler.py <input_file> [output_file]")
